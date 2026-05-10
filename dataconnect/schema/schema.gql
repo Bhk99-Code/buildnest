@@ -1,0 +1,74 @@
+type User @table {
+  name: String!
+  email: String!
+  role: String!
+  city: String!
+  avatar: String
+  phone: String
+  verified: Boolean
+  subscription: SubscriptionType
+}
+
+type Project @table {
+  client: User!
+  title: String!
+  type: String!
+  location: String!
+  budgetNum: Int64!
+  status: String!
+  created: Timestamp!
+  plotSize: Float
+  floors: Int
+  timeline: String
+  progress: Float
+  description: String
+  stage: String
+}
+
+type Quotation @table {
+  project: Project!
+  contractor: User!
+  amount: Int64!
+  timeline: String!
+  status: String!
+  scope: String
+  materials: String
+}
+
+type DPRReport @table {
+  project: Project!
+  date: Date!
+  workDone: String!
+  laborCount: Int!
+  materialUsed: String
+  issues: String
+  photos: [String]
+}
+
+type Product @table {
+  vendor: User!
+  name: String!
+  category: String!
+  price: Int64!
+  unit: String!
+  icon: String
+  stock: Int
+}
+
+type Review @table {
+  reviewer: User!
+  target: User!
+  rating: Int!
+  text: String!
+  date: Timestamp!
+  project: Project
+}
+
+type SubscriptionType @table {
+  name: String!
+  price: Int64!
+  period: String!
+  features: [String]!
+  popular: Boolean
+  color: String
+}

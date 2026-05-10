@@ -1,0 +1,34 @@
+query ListAllProjects @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  projects {
+    id
+    title
+    status
+    client {
+      id
+      name
+      email
+    }
+  }
+}
+
+query AllUsers @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  users {
+    id
+    name
+    email
+    role
+    city
+    avatar
+    phone
+    verified
+    subscription {
+      id
+      name
+      price
+      period
+      features
+      popular
+      color
+    }
+  }
+}

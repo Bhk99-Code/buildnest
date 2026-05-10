@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>BuildNest — Construction Ecosystem Platform</title>
+    <meta name="description" content="BuildNest connects property owners, contractors, architects, vendors, and supervisors on one powerful construction platform. AI-powered cost estimation, escrow payments, and 5% all-inclusive supervision services.">
+    <meta name="theme-color" content="#0a0b14">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:title" content="BuildNest — Your Construction Ecosystem">
+    <meta property="og:description" content="India's #1 platform connecting clients, contractors, architects & vendors. AI-powered bid comparison, escrow payments, and expert supervision.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='12' fill='%236C63FF'/><path d='M14 34V20L24 12L34 20V34H28V26H20V34H14Z' fill='white'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script type="module" src="js/auth.js"></script>
+</head>
+<body>
+    <!-- Splash Loading Screen -->
+    <div id="splash-screen" class="splash-loading">
+        <svg width="64" height="64" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="url(#lg0)"/><path d="M14 34V20L24 12L34 20V34H28V26H20V34H14Z" fill="white" opacity="0.95"/><defs><linearGradient id="lg0" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs></svg>
+        <div class="splash-spinner" style="margin-top:var(--space-xl)"></div>
+        <div style="color:var(--text-secondary,#888);font-size:0.85rem;margin-top:8px">Loading BuildNest...</div>
+    </div>
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- ========== AUTH SCREENS ========== -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="auth-container">
+            <div class="auth-brand">
+                <div class="auth-logo">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="url(#lg1)"/><path d="M14 34V20L24 12L34 20V34H28V26H20V34H14Z" fill="white" opacity="0.95"/><defs><linearGradient id="lg1" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs></svg>
+                </div>
+                <h1 class="auth-title">Build<span>Nest</span></h1>
+                <p class="auth-subtitle">Your Construction Ecosystem</p>
+            </div>
+            <!-- Login Form -->
+            <div id="login-view" class="auth-card glass-card">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="email">Email</button>
+                    <button class="auth-tab" data-tab="otp">Mobile OTP</button>
+                </div>
+                <form id="login-form" class="auth-form">
+                    <div id="email-login" class="tab-content active">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="login-email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="login-password" placeholder="Enter password" required>
+                        </div>
+                    </div>
+                    <div id="otp-login" class="tab-content">
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <div class="input-with-btn">
+                                <input type="tel" id="login-phone" placeholder="+91 98765 43210">
+                                <button type="button" class="btn btn-sm btn-outline" id="send-otp-btn">Send OTP</button>
+                            </div>
+                        </div>
+                        <div class="form-group" id="otp-fields" style="display:none">
+                            <label>Enter OTP</label>
+                            <div class="otp-inputs">
+                                <input type="text" maxlength="1" class="otp-box"><input type="text" maxlength="1" class="otp-box"><input type="text" maxlength="1" class="otp-box"><input type="text" maxlength="1" class="otp-box">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                    <p class="auth-link">Don't have an account? <a href="#" id="show-register">Create Account</a></p>
+                </form>
+            </div>
+            <!-- Register Form -->
+            <div id="register-view" class="auth-card glass-card" style="display:none">
+                <h2 class="card-title">Create Account</h2>
+                <div class="register-steps">
+                    <div class="step active" data-step="1"><span>1</span> Role</div>
+                    <div class="step" data-step="2"><span>2</span> Profile</div>
+                    <div class="step" data-step="3"><span>3</span> KYC</div>
+                </div>
+                <form id="register-form" class="auth-form">
+                    <!-- Step 1: Role Selection -->
+                    <div id="reg-step-1" class="reg-step active">
+                        <p class="step-label">Select your role</p>
+                        <div class="role-grid">
+                            <label class="role-card"><input type="radio" name="role" value="client" checked><div class="role-icon">🏠</div><span>Client</span></label>
+                            <label class="role-card"><input type="radio" name="role" value="contractor"><div class="role-icon">🔨</div><span>Contractor</span></label>
+                            <label class="role-card"><input type="radio" name="role" value="vendor"><div class="role-icon">🏪</div><span>Vendor</span></label>
+                            <label class="role-card"><input type="radio" name="role" value="architect"><div class="role-icon">📐</div><span>Architect</span></label>
+                            <label class="role-card"><input type="radio" name="role" value="supervisor"><div class="role-icon">👷</div><span>Supervisor</span></label>
+                        </div>
+                    </div>
+                    <!-- Step 2: Profile -->
+                    <div id="reg-step-2" class="reg-step">
+                        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+                        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210" required></div>
+                        <div class="form-group"><label>City</label><input type="text" placeholder="Mumbai, Delhi..." required></div>
+                        <div class="form-group"><label>Bio / About</label><textarea placeholder="Tell us about yourself..." rows="3"></textarea></div>
+                    </div>
+                    <!-- Step 3: KYC -->
+                    <div id="reg-step-3" class="reg-step">
+                        <div class="form-group"><label>ID Type</label><select><option>Aadhaar Card</option><option>PAN Card</option><option>Passport</option><option>Driving License</option></select></div>
+                        <div class="form-group"><label>ID Number</label><input type="text" placeholder="Enter ID number"></div>
+                        <div class="form-group">
+                            <label>Upload Document</label>
+                            <div class="file-upload-zone" id="kyc-upload">
+                                <div class="upload-icon">📄</div>
+                                <p>Drag & drop or <span class="link">browse</span></p>
+                                <small>PDF, JPG, PNG (Max 5MB)</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="reg-prev" style="display:none">Back</button>
+                        <button type="button" class="btn btn-primary" id="reg-next">Next</button>
+                    </div>
+                    <p class="auth-link">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MAIN APP SHELL ========== -->
+    <div id="app-shell" class="app-shell" style="display:none">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <svg width="32" height="32" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="url(#lg2)"/><path d="M14 34V20L24 12L34 20V34H28V26H20V34H14Z" fill="white" opacity="0.95"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs></svg>
+                <span class="brand-text">BuildNest</span>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <!-- Populated by JS based on role -->
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-card" id="user-card">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <span class="user-name">John Doe</span>
+                        <span class="user-role">Client</span>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-ghost" id="logout-btn" title="Logout">⬅ Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <button class="btn btn-icon sidebar-toggle" id="sidebar-toggle">☰</button>
+                <div class="topbar-search">
+                    <input type="text" placeholder="Search projects, contractors, materials..." id="global-search">
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-icon notif-btn" id="notif-btn">
+                        🔔<span class="notif-badge">5</span>
+                    </button>
+                    <button class="btn btn-icon" id="chat-toggle-btn">💬</button>
+                </div>
+            </header>
+
+            <!-- Page Container -->
+            <div class="page-container" id="page-container">
+                <!-- All pages injected here by router -->
+            </div>
+        </main>
+
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notification-panel">
+            <div class="notif-header">
+                <h3>Notifications</h3>
+                <button class="btn btn-sm btn-ghost" id="mark-all-read">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notif-list"></div>
+        </div>
+
+        <!-- Chat Panel -->
+        <div class="chat-panel" id="chat-panel">
+            <div class="chat-header">
+                <h3>Messages</h3>
+                <button class="btn btn-icon" id="chat-close">✕</button>
+            </div>
+            <div class="chat-contacts" id="chat-contacts"></div>
+            <div class="chat-window" id="chat-window" style="display:none">
+                <div class="chat-messages" id="chat-messages"></div>
+                <div class="chat-input-area">
+                    <button class="btn btn-icon">📎</button>
+                    <input type="text" id="chat-input" placeholder="Type a message...">
+                    <button class="btn btn-primary btn-sm" id="chat-send">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js?v=4"></script>
+    <script src="js/router.js?v=4"></script>
+    <script src="js/components.js?v=4"></script>
+    <script src="js/auth.js?v=4"></script>
+    <script src="js/pages/dashboard.js?v=4"></script>
+    <script src="js/pages/projects.js?v=4"></script>
+    <script src="js/pages/contractor.js?v=4"></script>
+    <script src="js/pages/architect.js?v=4"></script>
+    <script src="js/pages/vendor.js?v=4"></script>
+    <script src="js/pages/estimation.js?v=4"></script>
+    <script src="js/pages/agreement.js?v=4"></script>
+    <script src="js/pages/payment.js?v=4"></script>
+    <script src="js/pages/dpr.js?v=4"></script>
+    <script src="js/pages/tracking.js?v=4"></script>
+    <script src="js/pages/supervision.js?v=4"></script>
+    <script src="js/pages/materials.js?v=4"></script>
+    <script src="js/pages/reviews.js?v=4"></script>
+    <script src="js/pages/admin.js?v=4"></script>
+    <script src="js/pages/subscription.js?v=4"></script>
+    <script src="js/pages/bidcompare.js?v=4"></script>
+    <script src="js/app.js?v=4"></script>
+</body>
+</html>
